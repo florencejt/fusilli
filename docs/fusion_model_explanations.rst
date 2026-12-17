@@ -255,8 +255,7 @@ Graph-based
 :class:`.EdgeCorrGNN`
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-This graph structure of this tabular-tabular model is made by calculating the correlation between the first tabular modality's features, and using the correlation as the edge weights in a graph. If the correlations are less than a certain threshold (default of 0.8), the edge is removed from the graph.
-The node features of the graph are the second tabular modality features. The graph is then passed through a graph neural network (GNN) to make a prediction.
+This graph structure of this tabular-tabular model is made by calculating the correlation between the first tabular modality's features, and using the correlation as the edge weights in a graph. If the correlations are less than a certain threshold (default of 0.8), the edge is removed from the graph. The node features of the graph are the second tabular modality features. The graph is then passed through a graph neural network (GNN) to make a prediction. In contrast to functional connectivity networks, where edges represent statistical associations between brain regions, EdgeCorrGNN uses a population-level graph in which nodes represent individual subjects and edges encode similarities between subjects based on their tabular features.
 
 .. image:: _static/EdgeCorrGNN.png
     :align: left
