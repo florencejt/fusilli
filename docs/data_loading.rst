@@ -139,6 +139,62 @@ For 100 3D 32x32x32 RGB images, my images.pt file would have the dimensions ``(1
                                       data_paths=data_paths,
                                       output_paths=...)
 
+Using NIfTI Data
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Imaging data in NIfTI format (.nii or .nii.gz) can be
+converted into PyTorch tensors for use with fusilli using
+the ``nibabel`` and ``torch`` libraries.
+
+The following example converts multiple 3D NIfTI images
+into a single .pt file:
+
+.. code-block:: python
+
+    import nibabel as nib
+    import numpy as np
+    import torch
+
+    # List of NIfTI files, ordered to match the tabular data
+    nifti_files = [
+        "subject01.nii.gz",
+        "subject02.nii.gz",
+        "subject03.nii.gz",
+    ]
+
+    images = []
+
+    for f in nifti_files:
+        # Load NIfTI image
+        data = nib.load(f).get_fdata(dtype=np.float32)
+
+        # Check that the image is 3D
+        if data.ndim != 3:
+            raise ValueError(f"Expected 3D image: {f}")
+
+        # Convert to tensor and add channel dimension
+        images.append(torch.from_numpy(data).unsqueeze(0))
+
+    # Stack subjects and save
+    image_tensor = torch.stack(images)
+    torch.save(image_tensor, "images.pt")
+
+    print(image_tensor.shape)
+
+The resulting tensor has dimensions
+``(num_samples, num_channels, depth, height, width)``.
+For example, three 128 x 128 x 128 images produce a tensor
+of shape ``(3, 1, 128, 128, 128)``.
+
+All images must have matching dimensions and should be
+appropriately preprocessed (e.g., spatially aligned and
+intensity normalised) before conversion. NB It is essential
+to ensure that the order of images corresponds to the 
+subject order in the accompanying tabular data.
+
+Note that spatial metadata, including NIfTI affine
+transformations, are not preserved in the resulting tensor.
+
 Downsampling Images
 *********************
 
