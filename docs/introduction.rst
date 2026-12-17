@@ -33,9 +33,7 @@ Templates and specific guidance on how to do this are in :ref:`contributing`.
 Contact
 --------
 
-If you have any questions, please open an issue on the `GitHub issues page <https://github.com/florencejt/fusilli/issues>`_. Alternatively, please contact supervisor of the fusilli project at UCL, [James Cole](mailto:james.cole@ucl.ac.uk)
-
-
+If you have any questions, please open an issue on the `GitHub issues page <https://github.com/florencejt/fusilli/issues>`_. Alternatively, please contact the supervisor of the fusilli project at UCL, `James Cole <mailto:YOUR_EMAIL@ucl.ac.uk>`_.
 
 -----
 
