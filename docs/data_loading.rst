@@ -82,6 +82,36 @@ the same CSV format (``ID`` and ``prediction_label`` columns) as the other tabul
                                       data_paths=data_paths,
                                       output_paths=...)
 
+Using Functional Connectivity Data
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Functional connectivity matrices derived from fMRI can be used
+as tabular inputs to fusilli by extracting the upper triangular
+elements of each symmetric connectivity matrix (excluding the
+diagonal). For example:
+
+.. code-block:: python
+
+    import numpy as np
+
+    connectivity = np.load("connectivity.npy")
+    features = connectivity[np.triu_indices_from(connectivity, k=1)]
+
+This produces 4,950 features for a connectivity matrix containing
+100 brain regions. Features should be organised into a CSV file
+following the tabular data format described above, including
+the required ID and prediction_label columns.
+
+Given the potentially high dimensionality, feature scaling
+(e.g., standardisation) is recommended, with parameters estimated
+using training data only to avoid data leakage.
+
+Alternatively, connectivity matrices can be treated as 2D images,
+although convolutional architectures may not appropriately
+represent their network structure. Fusilli's existing GNNs
+operate on population-level graphs connecting subjects, rather
+than brain-level graphs connecting regions.
+
 Tabular and Image Data
 ~~~~~~~~~~~~~~~~~~~~~~~
 
